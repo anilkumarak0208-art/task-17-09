@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modal Demo</title>
+  <style>
+    .modal{ display:none; position:fixed; inset:0; align-items:center; justify-content:center; }
+    .modal .box{ background:#fff; padding:20px; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.2); }
+    .backdrop{ position:fixed; inset:0; background:rgba(0,0,0,0.4); }
+  </style>
+</head>
+<body>
+  <h1>Modal Example</h1>
+  <button id="open">Open Modal</button>
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="backdrop" id="backdrop"></div>
+    <div class="box">
+      <h2>Modal Title</h2>
+      <p>This is a simple modal (demo).</p>
+      <button id="close">Close</button>
+    </div>
+  </div>
+  <script>
+    const modal = document.getElementById('modal');
+    document.getElementById('open').addEventListener('click', () => { modal.style.display='flex'; modal.setAttribute('aria-hidden','false'); });
+    document.getElementById('close').addEventListener('click', () => { modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+    document.getElementById('backdrop').addEventListener('click', () => { modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+  </script>
+  <a href="index.html">Back to Home</a>
+</body>
+</html>
